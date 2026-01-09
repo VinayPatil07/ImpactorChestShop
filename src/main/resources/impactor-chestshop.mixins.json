@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "net.impactdev.chestshop.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PistonHandlerMixin",
+    "HopperMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
