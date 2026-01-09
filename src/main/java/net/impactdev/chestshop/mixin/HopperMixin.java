@@ -14,6 +14,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -33,6 +34,7 @@ public class HopperMixin {
         }
     }
 
+    @Unique
     private static boolean isShopInventory(Inventory inv) {
         if (inv instanceof ChestBlockEntity chest) {
             return isShopChest(chest.getPos(), chest.getWorld());
@@ -40,6 +42,7 @@ public class HopperMixin {
         return false;
     }
 
+    @Unique
     private static boolean isShopChest(BlockPos pos, World world) {
         if (world == null) return false;
 

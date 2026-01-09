@@ -13,6 +13,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -46,6 +47,7 @@ public abstract class PistonHandlerMixin {
         }
     }
 
+    @Unique
     private boolean isShopBlock(BlockPos pos) {
         BlockState state = this.world.getBlockState(pos);
         BlockEntity be = this.world.getBlockEntity(pos);
@@ -64,6 +66,7 @@ public abstract class PistonHandlerMixin {
         return false;
     }
 
+    @Unique
     private boolean hasAttachedShopSign(BlockPos chestPos) {
         BlockPos[] neighbors = {
                 chestPos.north(), chestPos.south(), chestPos.east(), chestPos.west(), chestPos.up()

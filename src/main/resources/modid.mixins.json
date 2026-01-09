@@ -1,14 +1,13 @@
 {
 	"required": true,
-	"package": "com.example.mixin",
+	"minVersion": "0.8",
+	"package": "net.impactdev.chestshop.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"ExampleMixin"
+		"HopperMixin",
+		"PistonHandlerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
 	}
 }
